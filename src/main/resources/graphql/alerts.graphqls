@@ -34,9 +34,9 @@ extend type Query {
 
 # Mutations
 extend type Mutation {
-    createMaintenanceAlert(
+    notifySoftwareUpdateAvailable(
         vehicleId: String! @NotBlank(message: "Vehicle ID cannot be blank"),
-        alertType: AlertType!
+        message: String!
     ): MaintenanceAlert!
     updateAlertStatus(
         maintenanceAlertId: String! @NotBlank(message: "Maintenance Alert ID cannot be blank")

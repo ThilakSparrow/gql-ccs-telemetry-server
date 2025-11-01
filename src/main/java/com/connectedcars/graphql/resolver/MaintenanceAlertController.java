@@ -30,14 +30,14 @@ public class MaintenanceAlertController {
 
     @MutationMapping
     @SecuredScope(scope = Scope.WRITE)
-    public MaintenanceAlert createMaintenanceAlert(@Argument String vehicleId, @Argument AlertType alertType){
-        return maintenanceAlertService.createMaintenanceAlert(vehicleId, alertType);
+    public MaintenanceAlert updateAlertStatus(@Argument String maintenanceAlertId,@Argument AlertStatus status) {
+        return maintenanceAlertService.updateAlertStatus(maintenanceAlertId, status);
     }
 
     @MutationMapping
     @SecuredScope(scope = Scope.WRITE)
-    public MaintenanceAlert updateAlertStatus(@Argument String maintenanceAlertId,@Argument AlertStatus status) {
-        return maintenanceAlertService.updateAlertStatus(maintenanceAlertId, status);
+    public MaintenanceAlert notifySoftwareUpdateAvailable(@Argument String vehicleId, @Argument String message) {
+        return maintenanceAlertService.notifySoftwareUpdateAvailable(vehicleId, message);
     }
 
 }

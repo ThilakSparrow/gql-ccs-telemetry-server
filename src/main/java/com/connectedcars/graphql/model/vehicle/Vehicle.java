@@ -9,6 +9,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 
 @Data
@@ -40,13 +41,24 @@ public class Vehicle {
     @OneToMany(mappedBy = "vehicle", cascade = CascadeType.ALL)
     private List<VehicleTelemetry> vehicleTelemetry;
 
-    public Vehicle(String vehicleId, String brand, String model, String variant, String engineType, String fuelType, Integer year) {
-        this.vehicleId = vehicleId;
-        this.brand = brand;
-        this.model = model;
-        this.variant = variant;
-        this.engineType = engineType;
-        this.fuelType = fuelType;
-        this.year = year;
+    private double currentMileage;
+    private OffsetDateTime lastServiceDate;
+    private double lastServiceMileage;
+
+    public Vehicle(Vehicle vehicle) {
+        this.id = vehicle.id;
+        this.vehicleId = vehicle.vehicleId;
+        this.brand = vehicle.brand;
+        this.model = vehicle.model;
+        this.variant = vehicle.variant;
+        this.engineType = vehicle.engineType;
+        this.fuelType = vehicle.fuelType;
+        this.year = vehicle.year;
+        this.driverBehavior = vehicle.driverBehavior;
+        this.maintenanceAlerts = vehicle.maintenanceAlerts;
+        this.vehicleTelemetry = vehicle.vehicleTelemetry;
+        this.currentMileage = vehicle.currentMileage;
+        this.lastServiceDate = vehicle.lastServiceDate;
+        this.lastServiceMileage = vehicle.lastServiceMileage;
     }
 }

@@ -7,6 +7,7 @@ import com.connectedcars.graphql.repository.VehicleRepository;
 import com.connectedcars.graphql.service.VehicleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
@@ -29,15 +30,23 @@ public class VehicleServiceImpl implements VehicleService {
     @Transactional
     public Vehicle addVehicle(final VehicleInput vehicleInput) {
         validateVehicleInputData(vehicleInput);
-        final Vehicle vehicle = new Vehicle(
-                vehicleInput.vehicleId(),
-                vehicleInput.model(),
-                vehicleInput.brand(),
-                vehicleInput.variant(),
-                vehicleInput.engineType(),
-                vehicleInput.fuelType(),
-                vehicleInput.year());
+        final Vehicle vehicle = generateVehicleObject(vehicleInput);
         return vehicleRepository.save(vehicle);
+    }
+
+    private Vehicle generateVehicleObject(VehicleInput vehicleInput) {
+        return Vehicle.builder()
+                .vehicleId(vehicleInput.vehicleId())
+                .model(vehicleInput.model())
+                .brand(vehicleInput.brand())
+                .variant(vehicleInput.variant())
+                .engineType(vehicleInput.engineType())
+                .fuelType(vehicleInput.fuelType())
+                .year(vehicleInput.year())
+                .currentMileage(vehicleInput.currentMileage())
+                .lastServiceMileage(vehicleInput.lastServiceMileage())
+                .lastServiceDate(vehicleInput.lastServiceDate())
+                .build();
     }
 
     @Override
@@ -51,6 +60,9 @@ public class VehicleServiceImpl implements VehicleService {
         existingVehicle.setEngineType(vehicleInput.engineType());
         existingVehicle.setFuelType(vehicleInput.fuelType());
         existingVehicle.setYear(vehicleInput.year());
+        existingVehicle.setCurrentMileage(vehicleInput.currentMileage());
+        existingVehicle.setLastServiceDate(vehicleInput.lastServiceDate());
+        existingVehicle.setLastServiceMileage(vehicleInput.lastServiceMileage());
         return vehicleRepository.save(existingVehicle);
     }
 

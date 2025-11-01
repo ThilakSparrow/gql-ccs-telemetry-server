@@ -33,20 +33,26 @@ public class MaintenanceAlertServiceImpl implements MaintenanceAlertService {
     private static final String EXISTING_ALERT_MESSAGE = "A maintenance alert with ID '%s' already exists. Please review the existing alert or update its status.";
     private static final String MAINTENANCE_ALERT_NOT_FOUND = "No maintenance alert found with ID '%s'.";
 
-    public MaintenanceAlert createMaintenanceAlert(final String vehicleId, final AlertType alertType) {
+    @Override
+    public MaintenanceAlert createMaintenanceAlert(final String vehicleId, final AlertType alertType,final String message) {
         final String maintenanceAlertId = generateMaintenanceAlertId(vehicleId, alertType);
         checkForExistingAlert(maintenanceAlertId);
-        final MaintenanceAlert newAlert = createMaintenanceAlertObject(vehicleId, alertType, maintenanceAlertId);
+        final MaintenanceAlert newAlert = createMaintenanceAlertObject(vehicleId, alertType, maintenanceAlertId, message);
         final MaintenanceAlert savedAlert = maintenanceAlertRepository.save(newAlert);
-        log.info(String.format(" [%s] alert created for vehicle ID - '%s' ", alertType, vehicleId));
-        subscriptionService.publishAlert(newAlert);
+        log.info("{} alert created for vehicle ID - '{}' ", alertType, vehicleId);
+        subscriptionService.publishAlert(savedAlert);
         return savedAlert;
     }
 
-    private MaintenanceAlert createMaintenanceAlertObject(final String vehicleId, final AlertType alertType, final String maintenanceAlertId) {
+    private MaintenanceAlert createMaintenanceAlertObject(
+            final String vehicleId,
+            final AlertType alertType,
+            final String maintenanceAlertId,
+            final String message) {
         return MaintenanceAlert.builder()
                 .vehicle(vehicleService.fetchVehicleByVehicleId(vehicleId))
                 .maintenanceAlertId(maintenanceAlertId)
+                .message(message)
                 .alertType(alertType)
                 .alertStatus(AlertStatus.PENDING)
                 .createdAt(OffsetDateTime.now())
@@ -84,6 +90,14 @@ public class MaintenanceAlertServiceImpl implements MaintenanceAlertService {
         final MaintenanceAlert alert = getAlertOrThrow(maintenanceAlertId);
         alert.setAlertStatus(newStatus);
         alert.setUpdatedAt(OffsetDateTime.now());
-        return maintenanceAlertRepository.save(alert);
+        final MaintenanceAlert updatedAlert = maintenanceAlertRepository.save(alert);
+        subscriptionService.publishAlert(updatedAlert);
+        return updatedAlert;
     }
+
+    @Override
+    public MaintenanceAlert notifySoftwareUpdateAvailable(final String vehicleId,final String message) {
+        return createMaintenanceAlert(vehicleId, AlertType.SOFTWARE_UPDATE, message);
+    }
+
 }

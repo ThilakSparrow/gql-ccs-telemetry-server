@@ -6,7 +6,5 @@ public enum AlertType {
     LOW_FUEL,
     SCHEDULED_SERVICE,
     LOW_BATTERY,
-    SECURITY_BREACH,
-    EMERGENCY_CALL,
     SOFTWARE_UPDATE
 }

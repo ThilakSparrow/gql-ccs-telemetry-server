@@ -26,6 +26,7 @@ public class MaintenanceAlert {
     @JoinColumn(name = "vehicleId", referencedColumnName = "vehicleId")
     private Vehicle vehicle;
 
+    private String message;
 
     @Enumerated(EnumType.STRING)
     private AlertType alertType;
