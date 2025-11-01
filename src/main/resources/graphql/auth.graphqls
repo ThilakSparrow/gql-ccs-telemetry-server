@@ -1,0 +1,40 @@
+# Enums
+enum Role {
+    USER
+    ADMIN
+}
+
+# Types
+type AppUser {
+    userId: ID!
+    username: String!
+    email: String!
+    bio: String
+    role: Role
+    scope: String
+}
+
+type AuthResponse {
+    accessToken: String
+    refreshToken: String
+}
+
+# Inputs
+input RegisterInput {
+    username: String! @NotBlank(message: "Username cannot be blank")
+    email: String! @NotBlank(message: "Email cannot be blank")
+    password: String! @NotBlank(message: "Password cannot be blank")
+    role: Role!
+    scope: String!
+}
+
+input AuthenticationInput {
+    email: String
+    password: String!
+}
+
+# Mutations
+extend type Mutation {
+    register(registerInput: RegisterInput): AuthResponse
+    login(authenticationInput: AuthenticationInput): AuthResponse
+}

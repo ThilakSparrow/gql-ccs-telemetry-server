@@ -1,0 +1,52 @@
+# Enums
+enum AlertType {
+    LOW_FUEL
+    SCHEDULED_SERVICE
+    LOW_BATTERY
+    SECURITY_BREACH
+    EMERGENCY_CALL
+    SOFTWARE_UPDATE
+}
+
+enum AlertStatus {
+    PENDING
+    ACKNOWLEDGED
+    RESOLVED
+}
+
+# Types
+type MaintenanceAlert {
+    id: ID!
+    vehicle: Vehicle!
+    maintenanceAlertId: String!
+    alertType: AlertType!
+    alertStatus: AlertStatus!
+    createdAt: DateTime!
+    updatedAt: DateTime!
+}
+
+# Queries
+extend type Query {
+    getAlertsByVehicleId(
+        vehicleId: String @NotBlank(message: "Vehicle ID cannot be blank")
+    ): [MaintenanceAlert]!
+}
+
+# Mutations
+extend type Mutation {
+    createMaintenanceAlert(
+        vehicleId: String! @NotBlank(message: "Vehicle ID cannot be blank"),
+        alertType: AlertType!
+    ): MaintenanceAlert!
+    updateAlertStatus(
+        maintenanceAlertId: String! @NotBlank(message: "Maintenance Alert ID cannot be blank")
+        status: AlertStatus!
+    ): MaintenanceAlert!
+}
+
+# Subscriptions
+extend type Subscription {
+    liveMaintenanceAlertFor(
+        vehicleId: String @NotBlank(message: "Vehicle ID cannot be blank")
+    ): MaintenanceAlert
+}

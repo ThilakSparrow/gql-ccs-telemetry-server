@@ -1,0 +1,35 @@
+# Types
+type Vehicle {
+    id: ID!
+    vehicleId: String!
+    brand: String!
+    model: String!
+    variant: String
+    engineType: String
+    fuelType: String
+    year: Int
+}
+
+# Inputs
+input VehicleInput {
+    vehicleId: String! @NotBlank(message: "Vehicle ID cannot be blank")
+    brand: String
+    model: String
+    variant: String
+    engineType: String
+    fuelType: String
+    year: Int
+}
+
+# Queries
+extend type Query {
+    getAllVehicles: [Vehicle!]!
+    getVehicleById(vehicleId: ID!): Vehicle
+}
+
+# Mutations
+extend type Mutation {
+    addVehicle(vehicleInput: VehicleInput!): Vehicle!
+    updateVehicle(vehicleInput: VehicleInput!): Vehicle!
+    deleteVehicle(vehicleId: ID!): String!
+}

@@ -1,0 +1,6 @@
+# Directives
+directive @NotBlank(message: String) on ARGUMENT_DEFINITION | INPUT_FIELD_DEFINITION
+directive @Longitude(message: String) on INPUT_FIELD_DEFINITION
+
+# Scalars
+scalar DateTime

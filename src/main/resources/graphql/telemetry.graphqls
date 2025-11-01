@@ -1,0 +1,62 @@
+# Types
+type VehicleTelemetry {
+    id: ID!
+    vehicle: Vehicle!
+    timestamp: DateTime!
+    speed: Float!
+    location: Location!
+    fuelLevel: Float
+    batteryLevel: Float
+    tirePressure: Float
+    mileage: Float
+    engineTemperature: Float
+    oilLevel: Float
+    checkEngineLight: Boolean
+}
+
+type Location {
+    longitude: Float!
+    latitude: Float!
+}
+
+# Inputs
+input VehicleTelemetryInput {
+    vehicleId: ID! @NotBlank(message: "Vehicle ID cannot be blank")
+    locationInput: LocationInput
+    fuelLevel: Float
+    speed: Float
+    batteryLevel: Float
+    tirePressure: Float
+    mileage: Float
+    engineTemperature: Float
+    oilLevel: Float
+    checkEngineLight: Boolean
+}
+
+input LocationInput {
+    longitude: Float
+    latitude: Float
+}
+
+# Queries
+extend type Query {
+    getTelemetryDataForVehicleId(
+        vehicleId: String! @NotBlank(message: "Vehicle ID cannot be blank")
+    ): [VehicleTelemetry]
+    getAllVehicleTelemetryData: [VehicleTelemetry!]
+}
+
+# Mutations
+extend type Mutation {
+    addTelemetryData(vehicleTelemetryInput: VehicleTelemetryInput): VehicleTelemetry
+    deleteTelemetryDataForVehicleId(
+        vehicleId: String! @NotBlank(message: "Vehicle ID cannot be blank")
+    ): String
+}
+
+# Subscriptions
+extend type Subscription {
+    liveTelemetryUpdateFor(
+        vehicleId: String! @NotBlank(message: "Vehicle ID cannot be blank")
+    ): VehicleTelemetry
+}

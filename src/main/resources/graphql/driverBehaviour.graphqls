@@ -1,0 +1,32 @@
+# Enums
+enum EventType {
+    HARSH_BRAKING
+    ACCELERATION
+    SPEEDING_HIGH
+    DROWSY_DRIVING
+}
+
+# Types
+type DriverBehavior {
+    id: ID!
+    vehicle: Vehicle!
+    timestamp: DateTime!
+    eventType: EventType!
+    eventData: String
+}
+
+# Queries
+extend type Query {
+    getDriverBehaviorsForId(
+        vehicleId: String! @NotBlank(message: "Vehicle ID cannot be blank")
+    ): [DriverBehavior!]!
+}
+
+# Mutations
+extend type Mutation {
+    addDriverBehaviour(
+        vehicleId: String! @NotBlank(message: "Vehicle ID cannot be blank")
+        eventType: EventType!
+        eventData: String!
+    ): DriverBehavior!
+}

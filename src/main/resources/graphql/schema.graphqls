@@ -1,0 +1,4 @@
+# Root types
+type Query
+type Mutation
+type Subscription
